@@ -1,0 +1,8 @@
+vllm<0.34.0
+transformers
+torch
+datasets
+peft
+trl
+bitsandbytes
+accelerate
