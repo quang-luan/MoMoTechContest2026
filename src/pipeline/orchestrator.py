@@ -48,22 +48,35 @@ def _format_vnd(amount: int | float) -> str:
     return f"{round(amount):,}".replace(",", ".")
 
 
+def _format_pct(value: int | float) -> str:
+    """Format a ratio (e.g. 0.32) as a Vietnamese comma-decimal percentage (e.g. '32,0%')."""
+    return f"{float(value) * 100:.1f}%".replace(".", ",")
+
+
+def _format_decimal_vi(value: int | float, decimals: int = 2) -> str:
+    """Format a decimal number using a Vietnamese comma separator."""
+    return f"{float(value):.{decimals}f}".replace(".", ",")
+
+
 def render_timeline_markdown(timeline: list[dict[str, Any]]) -> str:
-    """Render a deterministic 12-month Markdown table from Layer 2 timeline data."""
+    """Render a deterministic 12-month, 13-column Markdown table from Layer 2 timeline data."""
     if not timeline:
         return ""
 
     headers = [
         "Tháng",
-        "Thu nhập",
-        "Chi cố định",
-        "Chi biến động",
-        "Chi đột xuất",
-        "Nợ đọng",
+        "Thu nhập ròng",
+        "Chi cố định (có lạm phát)",
+        "Chi biến đổi",
+        "Nợ hiện tại",
         "Trả góp mới",
-        "Net Cashflow",
+        "Chi đột xuất",
+        "Dòng tiền ròng",
         "Tỷ lệ tiết kiệm",
-        "Tiền mặt cuối tháng",
+        "Dự phòng đầu kỳ",
+        "Dự phòng cuối kỳ",
+        "DTI",
+        "Runway (tháng)",
     ]
     alignments = ["---"] + ["---:"] * (len(headers) - 1)
     lines = [
@@ -76,12 +89,15 @@ def render_timeline_markdown(timeline: list[dict[str, Any]]) -> str:
             _format_vnd(row["income"]),
             _format_vnd(row["fixed_cost_inflated"]),
             _format_vnd(row["variable_cost_inflated"]),
-            _format_vnd(row["one_off_outflow"]),
             _format_vnd(row["existing_debt"]),
             _format_vnd(row["new_installment"]),
+            _format_vnd(row["one_off_outflow"]),
             _format_vnd(row["net_cashflow"]),
-            f"{float(row['savings_rate']) * 100:.1f}%",
+            _format_pct(row["savings_rate"]),
+            _format_vnd(row["opening_reserve"]),
             _format_vnd(row["closing_reserve"]),
+            _format_pct(row["dti"]),
+            _format_decimal_vi(row["emergency_fund_coverage_months"], 2),
         ]
         lines.append("| " + " | ".join(cells) + " |")
     return "\n".join(lines)
@@ -218,7 +234,7 @@ class FinancePipelineOrchestrator:
         markdown = await self.llm.chat_completion(
             model=GUIDE_MODEL_NAME,
             messages=self._build_layer3_messages(session),
-            max_tokens=8192,
+            max_tokens=5120,
             temperature=0.1,
             top_p=0.5,
             repetition_penalty=1.05,
@@ -247,7 +263,7 @@ class FinancePipelineOrchestrator:
         async for token in self.llm.stream_chat_completion(
             model=GUIDE_MODEL_NAME,
             messages=self._build_layer3_messages(session),
-            max_tokens=8192,
+            max_tokens=5120,
             temperature=0.1,
             top_p=0.5,
             repetition_penalty=1.05,
