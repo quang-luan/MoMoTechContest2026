@@ -58,6 +58,18 @@ def _format_decimal_vi(value: int | float, decimals: int = 2) -> str:
     return f"{float(value):.{decimals}f}".replace(".", ",")
 
 
+def _strip_extra_fields(data: Any, schema: dict[str, Any]) -> Any:
+    """Recursively drop keys not declared in schema['properties'] to avoid additionalProperties errors."""
+    if not isinstance(schema, dict):
+        return data
+    if isinstance(data, list) and isinstance(schema.get("items"), dict):
+        return [_strip_extra_fields(item, schema["items"]) for item in data]
+    if isinstance(data, dict) and isinstance(schema.get("properties"), dict):
+        props = schema["properties"]
+        return {k: _strip_extra_fields(v, props[k]) for k, v in data.items() if k in props}
+    return data
+
+
 def render_timeline_markdown(timeline: list[dict[str, Any]]) -> str:
     """Render a deterministic 12-month, 13-column Markdown table from Layer 2 timeline data."""
     if not timeline:
@@ -194,6 +206,7 @@ class FinancePipelineOrchestrator:
         needs_schema_fallback = False
 
         if isinstance(parsed, dict):
+            parsed = _strip_extra_fields(parsed, FINANCIAL_NLU_SCHEMA)
             try:
                 jsonschema.validate(instance=parsed, schema=FINANCIAL_NLU_SCHEMA)
             except jsonschema.ValidationError:
@@ -212,7 +225,10 @@ class FinancePipelineOrchestrator:
                 repetition_penalty=1.0,
                 json_schema=FINANCIAL_NLU_SCHEMA,
             )
-            parsed = json.loads(reply)
+            parsed = self._try_parse_json(reply)
+            if not isinstance(parsed, dict):
+                parsed = json.loads(reply)
+            parsed = _strip_extra_fields(parsed, FINANCIAL_NLU_SCHEMA)
             jsonschema.validate(instance=parsed, schema=FINANCIAL_NLU_SCHEMA)
 
         if isinstance(parsed, dict):
