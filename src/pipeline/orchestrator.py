@@ -191,23 +191,31 @@ class FinancePipelineOrchestrator:
         )
 
         parsed = self._try_parse_json(reply)
+        needs_schema_fallback = False
+
         if isinstance(parsed, dict):
             try:
                 jsonschema.validate(instance=parsed, schema=FINANCIAL_NLU_SCHEMA)
             except jsonschema.ValidationError:
-                # Re-generate final turn using vLLM schema-constrained decoding
-                reply = await self.llm.chat_completion(
-                    model=NLU_MODEL_NAME,
-                    messages=session.messages,
-                    max_tokens=2048,
-                    temperature=0.0,
-                    top_p=1.0,
-                    repetition_penalty=1.0,
-                    json_schema=FINANCIAL_NLU_SCHEMA,
-                )
-                parsed = json.loads(reply)
-                jsonschema.validate(instance=parsed, schema=FINANCIAL_NLU_SCHEMA)
+                needs_schema_fallback = True
+        elif self._looks_like_json_output(reply):
+            needs_schema_fallback = True
 
+        if needs_schema_fallback:
+            # Re-generate final turn using vLLM schema-constrained decoding
+            reply = await self.llm.chat_completion(
+                model=NLU_MODEL_NAME,
+                messages=session.messages,
+                max_tokens=4096,
+                temperature=0.0,
+                top_p=1.0,
+                repetition_penalty=1.0,
+                json_schema=FINANCIAL_NLU_SCHEMA,
+            )
+            parsed = json.loads(reply)
+            jsonschema.validate(instance=parsed, schema=FINANCIAL_NLU_SCHEMA)
+
+        if isinstance(parsed, dict):
             session.messages.append({"role": "assistant", "content": reply})
             session.layer1_json = parsed
             session.layer2_json = run_layer_2(parsed)
@@ -338,3 +346,11 @@ class FinancePipelineOrchestrator:
             return json.loads(text)
         except json.JSONDecodeError:
             return None
+
+    @staticmethod
+    def _looks_like_json_output(text: str) -> bool:
+        """Detect an attempted Layer 1 JSON response even when JSON syntax is invalid."""
+        stripped = text.strip()
+        if stripped.startswith("{") or stripped.startswith("```json"):
+            return True
+        return '"user_intent"' in stripped and '"baseline_cashflow"' in stripped
