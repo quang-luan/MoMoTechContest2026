@@ -1,0 +1,267 @@
+{
+  "assumptions": {
+    "income_monthly": 30000000,
+    "income_type": "gross",
+    "estimated_gross_income": null,
+    "inflation_annual": 0.038,
+    "initial_reserve": 20000000,
+    "confidence_level": "medium",
+    "is_expense_estimated": false
+  },
+  "summary": {
+    "risk_level": "CAN_LUU_Y",
+    "peak_dti": 0.287,
+    "peak_dti_months": "T+1 đến T+3",
+    "dti_status": "SAFE",
+    "lowest_reserve": 25577619,
+    "lowest_reserve_month": "T+1",
+    "initial_runway_months": 1.9,
+    "lowest_runway_months": 2.43,
+    "runway_status": "WATCH",
+    "negative_cashflow_months": [],
+    "avg_savings_rate": 0.667,
+    "savings_rate_status": "SAFE",
+    "triggered_flags": [
+      {
+        "code": "RESERVE_BELOW_3_MONTHS_RUNWAY",
+        "category": "liquidity_runway",
+        "severity": "WATCH",
+        "actual_value": 2.43,
+        "threshold": 3.0,
+        "months": [
+          "T+1"
+        ]
+      },
+      {
+        "code": "ALLOC_WANTS_SPIKE_OVER_30_PCT",
+        "category": "allocation_50_30_20",
+        "severity": "WATCH",
+        "actual_value": 0.383,
+        "threshold": 0.3,
+        "months": [
+          "T+1"
+        ]
+      }
+    ]
+  },
+  "expense_health_ratios": {
+    "denominator_type": "gross",
+    "housing_pct": 0.067,
+    "transportation_pct": 0.033,
+    "healthcare_pct": null,
+    "food_pct": null,
+    "food_to_total_expense_pct": null,
+    "restaurants_pct": null,
+    "entertainment_pct": null,
+    "childcare_pct": 0.0,
+    "planned_savings_pct": null,
+    "category_flags": []
+  },
+  "allocation_50_30_20": {
+    "baseline": {
+      "needs_pct": 0.115,
+      "wants_pct": 0.0,
+      "savings_and_debt_pct": 0.885
+    },
+    "worst_month": {
+      "month": "T+1",
+      "needs_pct": 0.115,
+      "wants_pct": 0.383,
+      "savings_and_debt_pct": 0.502
+    }
+  },
+  "timeline": [
+    {
+      "month": "T+1",
+      "income": 26086957,
+      "fixed_cost_inflated": 3009338,
+      "variable_cost_inflated": 0,
+      "existing_debt": 2500000,
+      "new_installment": 5000000,
+      "one_off_outflow": 10000000,
+      "net_cashflow": 5577619,
+      "savings_rate": 0.214,
+      "opening_reserve": 20000000,
+      "closing_reserve": 25577619,
+      "dti": 0.287,
+      "emergency_fund_coverage_months": 2.43
+    },
+    {
+      "month": "T+2",
+      "income": 26086957,
+      "fixed_cost_inflated": 3018706,
+      "variable_cost_inflated": 0,
+      "existing_debt": 2500000,
+      "new_installment": 5000000,
+      "one_off_outflow": 0,
+      "net_cashflow": 15568251,
+      "savings_rate": 0.597,
+      "opening_reserve": 25577619,
+      "closing_reserve": 41145870,
+      "dti": 0.287,
+      "emergency_fund_coverage_months": 3.91
+    },
+    {
+      "month": "T+3",
+      "income": 26086957,
+      "fixed_cost_inflated": 3028103,
+      "variable_cost_inflated": 0,
+      "existing_debt": 2500000,
+      "new_installment": 5000000,
+      "one_off_outflow": 0,
+      "net_cashflow": 15558854,
+      "savings_rate": 0.596,
+      "opening_reserve": 41145870,
+      "closing_reserve": 56704724,
+      "dti": 0.287,
+      "emergency_fund_coverage_months": 5.39
+    },
+    {
+      "month": "T+4",
+      "income": 26086957,
+      "fixed_cost_inflated": 3037529,
+      "variable_cost_inflated": 0,
+      "existing_debt": 0,
+      "new_installment": 5000000,
+      "one_off_outflow": 0,
+      "net_cashflow": 18049428,
+      "savings_rate": 0.692,
+      "opening_reserve": 56704724,
+      "closing_reserve": 74754152,
+      "dti": 0.192,
+      "emergency_fund_coverage_months": 9.3
+    },
+    {
+      "month": "T+5",
+      "income": 26086957,
+      "fixed_cost_inflated": 3046984,
+      "variable_cost_inflated": 0,
+      "existing_debt": 0,
+      "new_installment": 5000000,
+      "one_off_outflow": 0,
+      "net_cashflow": 18039973,
+      "savings_rate": 0.692,
+      "opening_reserve": 74754152,
+      "closing_reserve": 92794125,
+      "dti": 0.192,
+      "emergency_fund_coverage_months": 11.53
+    },
+    {
+      "month": "T+6",
+      "income": 26086957,
+      "fixed_cost_inflated": 3056469,
+      "variable_cost_inflated": 0,
+      "existing_debt": 0,
+      "new_installment": 5000000,
+      "one_off_outflow": 0,
+      "net_cashflow": 18030488,
+      "savings_rate": 0.691,
+      "opening_reserve": 92794125,
+      "closing_reserve": 110824613,
+      "dti": 0.192,
+      "emergency_fund_coverage_months": 13.76
+    },
+    {
+      "month": "T+7",
+      "income": 26086957,
+      "fixed_cost_inflated": 3065983,
+      "variable_cost_inflated": 0,
+      "existing_debt": 0,
+      "new_installment": 5000000,
+      "one_off_outflow": 0,
+      "net_cashflow": 18020974,
+      "savings_rate": 0.691,
+      "opening_reserve": 110824613,
+      "closing_reserve": 128845587,
+      "dti": 0.192,
+      "emergency_fund_coverage_months": 15.97
+    },
+    {
+      "month": "T+8",
+      "income": 26086957,
+      "fixed_cost_inflated": 3075527,
+      "variable_cost_inflated": 0,
+      "existing_debt": 0,
+      "new_installment": 5000000,
+      "one_off_outflow": 0,
+      "net_cashflow": 18011430,
+      "savings_rate": 0.69,
+      "opening_reserve": 128845587,
+      "closing_reserve": 146857017,
+      "dti": 0.192,
+      "emergency_fund_coverage_months": 18.19
+    },
+    {
+      "month": "T+9",
+      "income": 26086957,
+      "fixed_cost_inflated": 3085100,
+      "variable_cost_inflated": 0,
+      "existing_debt": 0,
+      "new_installment": 5000000,
+      "one_off_outflow": 0,
+      "net_cashflow": 18001857,
+      "savings_rate": 0.69,
+      "opening_reserve": 146857017,
+      "closing_reserve": 164858874,
+      "dti": 0.192,
+      "emergency_fund_coverage_months": 20.39
+    },
+    {
+      "month": "T+10",
+      "income": 26086957,
+      "fixed_cost_inflated": 3094704,
+      "variable_cost_inflated": 0,
+      "existing_debt": 0,
+      "new_installment": 5000000,
+      "one_off_outflow": 0,
+      "net_cashflow": 17992253,
+      "savings_rate": 0.69,
+      "opening_reserve": 164858874,
+      "closing_reserve": 182851127,
+      "dti": 0.192,
+      "emergency_fund_coverage_months": 22.59
+    },
+    {
+      "month": "T+11",
+      "income": 26086957,
+      "fixed_cost_inflated": 3104337,
+      "variable_cost_inflated": 0,
+      "existing_debt": 0,
+      "new_installment": 0,
+      "one_off_outflow": 0,
+      "net_cashflow": 22982620,
+      "savings_rate": 0.881,
+      "opening_reserve": 182851127,
+      "closing_reserve": 205833747,
+      "dti": 0.0,
+      "emergency_fund_coverage_months": 66.31
+    },
+    {
+      "month": "T+12",
+      "income": 26086957,
+      "fixed_cost_inflated": 3114000,
+      "variable_cost_inflated": 0,
+      "existing_debt": 0,
+      "new_installment": 0,
+      "one_off_outflow": 0,
+      "net_cashflow": 22972957,
+      "savings_rate": 0.881,
+      "opening_reserve": 205833747,
+      "closing_reserve": 228806704,
+      "dti": 0.0,
+      "emergency_fund_coverage_months": 73.48
+    }
+  ],
+  "what_if_scenarios": [
+    {
+      "id": "EXTEND_12M",
+      "label": "Trả góp 12 tháng (4.166.667đ/tháng)",
+      "risk_level": "CAN_LUU_Y",
+      "peak_dti": 0.256,
+      "min_net_cashflow": 6410952,
+      "lowest_reserve": 26410952,
+      "lowest_reserve_month": "T+1",
+      "lowest_runway_months": 2.73
+    }
+  ]
+}

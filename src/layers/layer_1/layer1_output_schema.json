@@ -1,0 +1,201 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "FinancialNLUOutput",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "user_intent",
+    "baseline_cashflow",
+    "expense_breakdown",
+    "existing_debts",
+    "new_purchase",
+    "one_off_events",
+    "household_context",
+    "confidence_metadata"
+  ],
+  "properties": {
+    "user_intent": {
+      "type": "string",
+      "const": "evaluate_purchase"
+    },
+    "baseline_cashflow": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "required_income_monthly",
+        "required_income_type",
+        "required_initial_reserve",
+        "system_variable_inflation_annual"
+      ],
+      "properties": {
+        "required_income_monthly": { "type": "integer", "minimum": 0 },
+        "required_income_type": { "type": "string", "enum": ["net", "gross"] },
+        "required_initial_reserve": { "type": "integer", "minimum": 0 },
+        "system_variable_inflation_annual": { "type": "number", "const": 0.038 }
+      }
+    },
+    "expense_breakdown": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tier_used",
+        "data_source",
+        "is_estimated",
+        "fixed_expenses_total",
+        "variable_expenses_total",
+        "housing_status",
+        "housing",
+        "transportation",
+        "healthcare",
+        "food",
+        "restaurants",
+        "entertainment",
+        "childcare",
+        "savings"
+      ],
+      "properties": {
+        "tier_used": { "type": "integer", "enum": [1, 2, 3] },
+        "data_source": { "type": "string", "enum": ["user_input", "estimated", "mixed"] },
+        "is_estimated": { "type": "boolean" },
+        "fixed_expenses_total": { "type": ["integer", "null"], "minimum": 0 },
+        "variable_expenses_total": { "type": ["integer", "null"], "minimum": 0 },
+        "housing_status": { "type": ["string", "null"], "enum": ["renting", "own_home", "with_family", null] },
+        "housing": { "type": ["integer", "null"], "minimum": 0 },
+        "transportation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "required_transport_mode",
+            "required_total",
+            "required_car_payment",
+            "required_insurance",
+            "required_maintenance",
+            "required_parking_fee",
+            "required_fuel",
+            "is_estimated"
+          ],
+          "properties": {
+            "required_transport_mode": { "type": ["string", "null"], "enum": ["personal", "public", "mixed", null] },
+            "required_total": { "type": ["integer", "null"], "minimum": 0 },
+            "required_car_payment": { "type": ["integer", "null"], "minimum": 0 },
+            "required_insurance": { "type": ["integer", "null"], "minimum": 0 },
+            "required_maintenance": { "type": ["integer", "null"], "minimum": 0 },
+            "required_parking_fee": { "type": ["integer", "null"], "minimum": 0 },
+            "required_fuel": { "type": ["integer", "null"], "minimum": 0 },
+            "is_estimated": { "type": "boolean" }
+          }
+        },
+        "healthcare": { "type": ["integer", "null"], "minimum": 0 },
+        "food": { "type": ["integer", "null"], "minimum": 0 },
+        "restaurants": { "type": ["integer", "null"], "minimum": 0 },
+        "entertainment": { "type": ["integer", "null"], "minimum": 0 },
+        "childcare": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["number_of_child", "childcare_expense"],
+          "properties": {
+            "number_of_child": { "type": ["integer", "null"], "minimum": 0 },
+            "childcare_expense": { "type": ["integer", "null"], "minimum": 0 }
+          }
+        },
+        "savings": { "type": ["integer", "null"], "minimum": 0 }
+      }
+    },
+    "existing_debts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "required_name",
+          "required_monthly",
+          "system_variable_start_month",
+          "required_end_month",
+          "required_monthly_interest_rate"
+        ],
+        "properties": {
+          "required_name": { "type": "string" },
+          "required_monthly": { "type": "integer", "minimum": 0 },
+          "system_variable_start_month": { "type": "integer", "const": 1 },
+          "required_end_month": { "type": "integer", "minimum": 1 },
+          "required_monthly_interest_rate": { "type": "number", "minimum": 0 }
+        }
+      }
+    },
+    "new_purchase": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "required_total_price",
+        "required_down_payment",
+        "required_monthly_installment",
+        "required_installment_months",
+        "required_monthly_interest_rate",
+        "system_variable_start_month",
+        "purpose",
+        "purpose_detail",
+        "expected_extra_income",
+        "flexibility"
+      ],
+      "properties": {
+        "name": { "type": "string" },
+        "required_total_price": { "type": "integer", "minimum": 0 },
+        "required_down_payment": { "type": "integer", "minimum": 0 },
+        "required_monthly_installment": { "type": "integer", "minimum": 0 },
+        "required_installment_months": { "type": "integer", "minimum": 1 },
+        "required_monthly_interest_rate": { "type": "number", "minimum": 0 },
+        "system_variable_start_month": { "type": "integer", "const": 1 },
+        "purpose": {
+          "type": ["string", "null"],
+          "enum": ["side_income", "work_efficiency", "commute", "personal", "family", "education", null]
+        },
+        "purpose_detail": { "type": ["string", "null"] },
+        "expected_extra_income": { "type": ["integer", "null"], "minimum": 0 },
+        "flexibility": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["is_essential", "can_delay", "min_budget"],
+          "properties": {
+            "is_essential": { "type": ["boolean", "null"] },
+            "can_delay": { "type": ["boolean", "null"] },
+            "min_budget": { "type": ["integer", "null"], "minimum": 0 }
+          }
+        }
+      }
+    },
+    "one_off_events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "month", "amount"],
+        "properties": {
+          "name": { "type": "string" },
+          "month": { "type": "integer", "minimum": 1, "maximum": 12 },
+          "amount": { "type": "integer", "minimum": 0 }
+        }
+      }
+    },
+    "household_context": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["city", "has_partner", "dependents_count"],
+      "properties": {
+        "city": { "type": ["string", "null"] },
+        "has_partner": { "type": ["boolean", "null"] },
+        "dependents_count": { "type": ["integer", "null"], "minimum": 0 }
+      }
+    },
+    "confidence_metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["confidence_level", "estimated_fields", "missing_high_impact_fields"],
+      "properties": {
+        "confidence_level": { "type": "string", "enum": ["high", "medium", "low"] },
+        "estimated_fields": { "type": "array", "items": { "type": "string" } },
+        "missing_high_impact_fields": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "user_intent": "evaluate_purchase",
+  "baseline_cashflow": {
+    "required_income_monthly": 30000000,
+    "required_income_type": "net",
+    "required_initial_reserve": 15000000,
+    "system_variable_inflation_annual": 0.038
+  },
+  "expense_breakdown": {
+    "tier_used": 1,
+    "data_source": "user_input",
+    "is_estimated": false,
+    "fixed_expenses_total": null,
+    "variable_expenses_total": null,
+    "housing_status": "renting",
+    "housing": 5500000,
+    "transportation": {
+      "required_transport_mode": "personal",
+      "required_total": 1500000,
+      "required_car_payment": 0,
+      "required_insurance": 300000,
+      "required_maintenance": 200000,
+      "required_parking_fee": 200000,
+      "required_fuel": 800000,
+      "is_estimated": false
+    },
+    "healthcare": 500000,
+    "food": 1500000,
+    "restaurants": 600000,
+    "entertainment": 400000,
+    "childcare": {
+      "number_of_child": 0,
+      "childcare_expense": 0
+    },
+    "savings": 0
+  },
+  "existing_debts": [
+    {
+      "required_name": "Trả góp ô tô",
+      "required_monthly": 12000000,
+      "system_variable_start_month": 1,
+      "required_end_month": 14,
+      "required_monthly_interest_rate": 0.00625
+    }
+  ],
+  "new_purchase": {
+    "name": "Laptop",
+    "required_total_price": 45000000,
+    "required_down_payment": 5000000,
+    "required_monthly_installment": 5000000,
+    "required_installment_months": 8,
+    "required_monthly_interest_rate": 0.0,
+    "system_variable_start_month": 1,
+    "purpose": "side_income",
+    "purpose_detail": "Làm việc thêm buổi tối",
+    "expected_extra_income": 2500000,
+    "flexibility": {
+      "is_essential": false,
+      "can_delay": true,
+      "min_budget": 25000000
+    }
+  },
+  "one_off_events": [
+    {
+      "name": "Du lịch",
+      "month": 3,
+      "amount": 4500000
+    }
+  ],
+  "household_context": {
+    "city": "TP.HCM",
+    "has_partner": false,
+    "dependents_count": 0
+  },
+  "confidence_metadata": {
+    "confidence_level": "high",
+    "estimated_fields": [],
+    "missing_high_impact_fields": []
+  }
+}

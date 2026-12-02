@@ -1,0 +1,74 @@
+{
+    "user_intent": "evaluate_purchase",
+    "baseline_cashflow": {
+        "required_income_monthly": 30000000,
+        "required_income_type": "gross",
+        "required_initial_reserve": 20000000,
+        "system_variable_inflation_annual": 0.037999999999999999
+    },
+    "expense_breakdown": {
+        "tier_used": 1,
+        "data_source": "user_input",
+        "is_estimated": false,
+        "fixed_expenses_total": 3000000,
+        "variable_expenses_total": null,
+        "housing_status": "renting",
+        "housing": 2000000,
+        "transportation": {
+            "required_transport_mode": "personal",
+            "required_total": 1000000,
+            "required_car_payment": 0,
+            "required_insurance": 0,
+            "required_maintenance": 0,
+            "required_parking_fee": 0,
+            "required_fuel": 0,
+            "is_estimated": false
+        },
+        "healthcare": null,
+        "food": null,
+        "restaurants": null,
+        "entertainment": null,
+        "childcare": {
+            "number_of_child": 0,
+            "childcare_expense": 0
+        },
+        "savings": null
+    },
+    "existing_debts": [
+        {
+            "required_name": "Vay tiêu dùng tín chấp",
+            "required_monthly": 2500000,
+            "system_variable_start_month": 1,
+            "required_end_month": 3,
+            "required_monthly_interest_rate": 0.014
+        }
+    ],
+    "new_purchase": {
+        "name": "Điện thoại",
+        "required_total_price": 60000000,
+        "required_down_payment": 10000000,
+        "required_monthly_installment": 5000000,
+        "required_installment_months": 10,
+        "required_monthly_interest_rate": 0.01,
+        "system_variable_start_month": 1,
+        "purpose": null,
+        "purpose_detail": null,
+        "expected_extra_income": 0,
+        "flexibility": {
+            "is_essential": null,
+            "can_delay": null,
+            "min_budget": null
+        }
+    },
+    "one_off_events": [],
+    "household_context": {
+        "city": null,
+        "has_partner": null,
+        "dependents_count": null
+    },
+    "confidence_metadata": {
+        "confidence_level": "medium",
+        "estimated_fields": [],
+        "missing_high_impact_fields": []
+    }
+}

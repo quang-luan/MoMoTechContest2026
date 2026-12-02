@@ -1,0 +1,299 @@
+{
+  "assumptions": {
+    "income_monthly": 30000000,
+    "income_type": "net",
+    "estimated_gross_income": 34500000,
+    "inflation_annual": 0.038,
+    "initial_reserve": 15000000,
+    "confidence_level": "medium",
+    "is_expense_estimated": false
+  },
+  "summary": {
+    "risk_level": "CAN_DIEU_CHINH",
+    "peak_dti": 0.567,
+    "peak_dti_months": "T+1 đến T+6",
+    "dti_status": "HIGH_RISK",
+    "lowest_reserve": 12812844,
+    "lowest_reserve_month": "T+3",
+    "initial_runway_months": 0.61,
+    "lowest_runway_months": 0.52,
+    "runway_status": "HIGH_RISK",
+    "negative_cashflow_months": ["T+1", "T+3"],
+    "avg_savings_rate": 0.254,
+    "savings_rate_status": "SAFE",
+    "triggered_flags": [
+      {
+        "code": "DTI_HIGH_RISK_OVER_40_PCT",
+        "category": "dti",
+        "severity": "HIGH_RISK",
+        "actual_value": 0.567,
+        "threshold": 0.4,
+        "months": ["T+1", "T+2", "T+3", "T+4", "T+5", "T+6"]
+      },
+      {
+        "code": "NEGATIVE_MONTHLY_CASHFLOW",
+        "category": "cashflow",
+        "severity": "HIGH_RISK",
+        "actual_value": -3093675,
+        "threshold": 0,
+        "months": ["T+1", "T+3"]
+      },
+      {
+        "code": "RESERVE_BELOW_1_MONTH_RUNWAY",
+        "category": "liquidity_runway",
+        "severity": "HIGH_RISK",
+        "actual_value": 0.52,
+        "threshold": 1.0,
+        "months": ["T+1", "T+2", "T+3", "T+4", "T+5", "T+6"]
+      },
+      {
+        "code": "ALLOC_WANTS_SPIKE_OVER_30_PCT",
+        "category": "allocation_50_30_20",
+        "severity": "WATCH",
+        "actual_value": 0.25,
+        "threshold": 0.3,
+        "months": ["T+3"]
+      }
+    ]
+  },
+  "expense_health_ratios": {
+    "denominator_type": "gross_estimated",
+    "housing_pct": 0.174,
+    "transportation_pct": 0.043,
+    "healthcare_pct": 0.014,
+    "food_pct": 0.058,
+    "food_to_total_expense_pct": 0.2,
+    "restaurants_pct": 0.029,
+    "entertainment_pct": 0.014,
+    "childcare_pct": 0.0,
+    "planned_savings_pct": 0.145,
+    "category_flags": ["FOOD_OVER_12_PCT_EXPENSE", "PLANNED_SAVINGS_BELOW_15_PCT_GROSS"]
+  },
+  "allocation_50_30_20": {
+    "baseline": {
+      "needs_pct": 0.333,
+      "wants_pct": 0.05,
+      "savings_and_debt_pct": 0.617
+    },
+    "worst_month": {
+      "month": "T+3",
+      "needs_pct": 0.336,
+      "wants_pct": 0.25,
+      "savings_and_debt_pct": 0.414
+    }
+  },
+  "timeline": [
+    {
+      "month": "T+1",
+      "income": 30000000,
+      "fixed_cost_inflated": 7523346,
+      "variable_cost_inflated": 2507782,
+      "existing_debt": 12000000,
+      "new_installment": 5000000,
+      "one_off_outflow": 5000000,
+      "net_cashflow": -2031128,
+      "savings_rate": -0.068,
+      "opening_reserve": 15000000,
+      "closing_reserve": 12968872,
+      "dti": 0.567,
+      "emergency_fund_coverage_months": 0.53
+    },
+    {
+      "month": "T+2",
+      "income": 30000000,
+      "fixed_cost_inflated": 7546765,
+      "variable_cost_inflated": 2515588,
+      "existing_debt": 12000000,
+      "new_installment": 5000000,
+      "one_off_outflow": 0,
+      "net_cashflow": 2937647,
+      "savings_rate": 0.098,
+      "opening_reserve": 12968872,
+      "closing_reserve": 15906519,
+      "dti": 0.567,
+      "emergency_fund_coverage_months": 0.65
+    },
+    {
+      "month": "T+3",
+      "income": 30000000,
+      "fixed_cost_inflated": 7570256,
+      "variable_cost_inflated": 2523419,
+      "existing_debt": 12000000,
+      "new_installment": 5000000,
+      "one_off_outflow": 6000000,
+      "net_cashflow": -3093675,
+      "savings_rate": -0.103,
+      "opening_reserve": 15906519,
+      "closing_reserve": 12812844,
+      "dti": 0.567,
+      "emergency_fund_coverage_months": 0.52
+    },
+    {
+      "month": "T+4",
+      "income": 30000000,
+      "fixed_cost_inflated": 7593820,
+      "variable_cost_inflated": 2531273,
+      "existing_debt": 12000000,
+      "new_installment": 5000000,
+      "one_off_outflow": 0,
+      "net_cashflow": 2874907,
+      "savings_rate": 0.096,
+      "opening_reserve": 12812844,
+      "closing_reserve": 15687751,
+      "dti": 0.567,
+      "emergency_fund_coverage_months": 0.64
+    },
+    {
+      "month": "T+5",
+      "income": 30000000,
+      "fixed_cost_inflated": 7617458,
+      "variable_cost_inflated": 2539153,
+      "existing_debt": 12000000,
+      "new_installment": 5000000,
+      "one_off_outflow": 0,
+      "net_cashflow": 2843389,
+      "savings_rate": 0.095,
+      "opening_reserve": 15687751,
+      "closing_reserve": 18531140,
+      "dti": 0.567,
+      "emergency_fund_coverage_months": 0.75
+    },
+    {
+      "month": "T+6",
+      "income": 30000000,
+      "fixed_cost_inflated": 7641169,
+      "variable_cost_inflated": 2547056,
+      "existing_debt": 12000000,
+      "new_installment": 5000000,
+      "one_off_outflow": 0,
+      "net_cashflow": 2811775,
+      "savings_rate": 0.094,
+      "opening_reserve": 18531140,
+      "closing_reserve": 21342915,
+      "dti": 0.567,
+      "emergency_fund_coverage_months": 0.87
+    },
+    {
+      "month": "T+7",
+      "income": 30000000,
+      "fixed_cost_inflated": 7664954,
+      "variable_cost_inflated": 2554985,
+      "existing_debt": 12000000,
+      "new_installment": 0,
+      "one_off_outflow": 0,
+      "net_cashflow": 7780061,
+      "savings_rate": 0.259,
+      "opening_reserve": 21342915,
+      "closing_reserve": 29122976,
+      "dti": 0.4,
+      "emergency_fund_coverage_months": 1.48
+    },
+    {
+      "month": "T+8",
+      "income": 30000000,
+      "fixed_cost_inflated": 7688813,
+      "variable_cost_inflated": 2562938,
+      "existing_debt": 12000000,
+      "new_installment": 0,
+      "one_off_outflow": 0,
+      "net_cashflow": 7748249,
+      "savings_rate": 0.258,
+      "opening_reserve": 29122976,
+      "closing_reserve": 36871225,
+      "dti": 0.4,
+      "emergency_fund_coverage_months": 1.87
+    },
+    {
+      "month": "T+9",
+      "income": 30000000,
+      "fixed_cost_inflated": 7712746,
+      "variable_cost_inflated": 2570915,
+      "existing_debt": 0,
+      "new_installment": 0,
+      "one_off_outflow": 0,
+      "net_cashflow": 19716339,
+      "savings_rate": 0.657,
+      "opening_reserve": 36871225,
+      "closing_reserve": 56587564,
+      "dti": 0.0,
+      "emergency_fund_coverage_months": 7.34
+    },
+    {
+      "month": "T+10",
+      "income": 30000000,
+      "fixed_cost_inflated": 7736754,
+      "variable_cost_inflated": 2578918,
+      "existing_debt": 0,
+      "new_installment": 0,
+      "one_off_outflow": 0,
+      "net_cashflow": 19684328,
+      "savings_rate": 0.656,
+      "opening_reserve": 56587564,
+      "closing_reserve": 76271892,
+      "dti": 0.0,
+      "emergency_fund_coverage_months": 9.86
+    },
+    {
+      "month": "T+11",
+      "income": 30000000,
+      "fixed_cost_inflated": 7760837,
+      "variable_cost_inflated": 2586946,
+      "existing_debt": 0,
+      "new_installment": 0,
+      "one_off_outflow": 0,
+      "net_cashflow": 19652217,
+      "savings_rate": 0.655,
+      "opening_reserve": 76271892,
+      "closing_reserve": 95924109,
+      "dti": 0.0,
+      "emergency_fund_coverage_months": 12.36
+    },
+    {
+      "month": "T+12",
+      "income": 30000000,
+      "fixed_cost_inflated": 7784995,
+      "variable_cost_inflated": 2594998,
+      "existing_debt": 0,
+      "new_installment": 0,
+      "one_off_outflow": 0,
+      "net_cashflow": 19620007,
+      "savings_rate": 0.654,
+      "opening_reserve": 95924109,
+      "closing_reserve": 115544116,
+      "dti": 0.0,
+      "emergency_fund_coverage_months": 14.84
+    }
+  ],
+  "what_if_scenarios": [
+    {
+      "id": "EXTEND_12M",
+      "label": "Trả góp 12 tháng (3.333.333đ/tháng)",
+      "risk_level": "CAN_DIEU_CHINH",
+      "peak_dti": 0.511,
+      "min_net_cashflow": -1427008,
+      "lowest_reserve": 12968872,
+      "lowest_reserve_month": "T+1",
+      "lowest_runway_months": 0.56
+    },
+    {
+      "id": "DELAY_TO_T4",
+      "label": "Dời mua sang T+4 (sau khi đi du lịch)",
+      "risk_level": "CAN_DIEU_CHINH",
+      "peak_dti": 0.567,
+      "min_net_cashflow": 1906325,
+      "lowest_reserve": 15000000,
+      "lowest_reserve_month": "T+1",
+      "lowest_runway_months": 0.61
+    },
+    {
+      "id": "BUDGET_30M_12M",
+      "label": "Giảm ngân sách còn 30tr (trả trước 5tr, góp 12 tháng ~2.08tr/tháng)",
+      "risk_level": "CAN_DIEU_CHINH",
+      "peak_dti": 0.469,
+      "min_net_cashflow": -177008,
+      "lowest_reserve": 14635539,
+      "lowest_reserve_month": "T+1",
+      "lowest_runway_months": 0.67
+    }
+  ]
+}

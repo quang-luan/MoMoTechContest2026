@@ -1,0 +1,272 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Layer2FinancialPlanOutput",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "assumptions",
+    "summary",
+    "expense_health_ratios",
+    "allocation_50_30_20",
+    "timeline",
+    "what_if_scenarios"
+  ],
+  "properties": {
+    "assumptions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "income_monthly",
+        "income_type",
+        "estimated_gross_income",
+        "inflation_annual",
+        "initial_reserve",
+        "confidence_level",
+        "is_expense_estimated"
+      ],
+      "properties": {
+        "income_monthly": { "type": "integer", "minimum": 0 },
+        "income_type": { "type": "string", "enum": ["net", "gross"] },
+        "estimated_gross_income": { "type": ["integer", "null"], "minimum": 0 },
+        "inflation_annual": { "type": "number", "minimum": 0 },
+        "initial_reserve": { "type": "integer", "minimum": 0 },
+        "confidence_level": { "type": "string", "enum": ["high", "medium", "low"] },
+        "is_expense_estimated": { "type": "boolean" }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "risk_level",
+        "peak_dti",
+        "peak_dti_months",
+        "dti_status",
+        "lowest_reserve",
+        "lowest_reserve_month",
+        "initial_runway_months",
+        "lowest_runway_months",
+        "runway_status",
+        "negative_cashflow_months",
+        "avg_savings_rate",
+        "savings_rate_status",
+        "triggered_flags"
+      ],
+      "properties": {
+        "risk_level": {
+          "type": "string",
+          "enum": ["AN_TOAN", "CAN_LUU_Y", "CAN_DIEU_CHINH"]
+        },
+        "peak_dti": { "type": "number", "minimum": 0 },
+        "peak_dti_months": { "type": "string" },
+        "dti_status": { "$ref": "#/$defs/HealthStatus" },
+        "lowest_reserve": { "type": "integer" },
+        "lowest_reserve_month": { "$ref": "#/$defs/TimelineMonth" },
+        "initial_runway_months": { "type": "number", "minimum": 0 },
+        "lowest_runway_months": { "type": "number", "minimum": 0 },
+        "runway_status": { "$ref": "#/$defs/HealthStatus" },
+        "negative_cashflow_months": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/TimelineMonth" }
+        },
+        "avg_savings_rate": { "type": "number" },
+        "savings_rate_status": { "$ref": "#/$defs/HealthStatus" },
+        "triggered_flags": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["code", "category", "severity", "actual_value", "threshold", "months"],
+            "properties": {
+              "code": { "$ref": "#/$defs/FlagCode" },
+              "category": {
+                "type": "string",
+                "enum": [
+                  "dti",
+                  "cashflow",
+                  "savings_rate",
+                  "liquidity_runway",
+                  "allocation_50_30_20",
+                  "expense_benchmark"
+                ]
+              },
+              "severity": { "type": "string", "enum": ["WATCH", "HIGH_RISK"] },
+              "actual_value": { "type": "number" },
+              "threshold": { "type": "number" },
+              "months": {
+                "type": "array",
+                "items": { "$ref": "#/$defs/TimelineMonth" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "expense_health_ratios": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "denominator_type",
+        "housing_pct",
+        "transportation_pct",
+        "healthcare_pct",
+        "food_pct",
+        "food_to_total_expense_pct",
+        "restaurants_pct",
+        "entertainment_pct",
+        "childcare_pct",
+        "planned_savings_pct",
+        "category_flags"
+      ],
+      "properties": {
+        "denominator_type": { "type": "string", "enum": ["gross", "gross_estimated", "net"] },
+        "housing_pct": { "type": ["number", "null"], "minimum": 0 },
+        "transportation_pct": { "type": ["number", "null"], "minimum": 0 },
+        "healthcare_pct": { "type": ["number", "null"], "minimum": 0 },
+        "food_pct": { "type": ["number", "null"], "minimum": 0 },
+        "food_to_total_expense_pct": { "type": ["number", "null"], "minimum": 0 },
+        "restaurants_pct": { "type": ["number", "null"], "minimum": 0 },
+        "entertainment_pct": { "type": ["number", "null"], "minimum": 0 },
+        "childcare_pct": { "type": ["number", "null"], "minimum": 0 },
+        "planned_savings_pct": { "type": ["number", "null"], "minimum": 0 },
+        "category_flags": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/FlagCode" }
+        }
+      }
+    },
+    "allocation_50_30_20": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["baseline", "worst_month"],
+      "properties": {
+        "baseline": { "$ref": "#/$defs/AllocationBucket" },
+        "worst_month": {
+          "allOf": [
+            { "$ref": "#/$defs/AllocationBucket" },
+            {
+              "type": "object",
+              "required": ["month"],
+              "properties": {
+                "month": { "$ref": "#/$defs/TimelineMonth" }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "timeline": {
+      "type": "array",
+      "minItems": 12,
+      "maxItems": 12,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "month",
+          "income",
+          "fixed_cost_inflated",
+          "variable_cost_inflated",
+          "existing_debt",
+          "new_installment",
+          "one_off_outflow",
+          "net_cashflow",
+          "savings_rate",
+          "opening_reserve",
+          "closing_reserve",
+          "dti",
+          "emergency_fund_coverage_months"
+        ],
+        "properties": {
+          "month": { "$ref": "#/$defs/TimelineMonth" },
+          "income": { "type": "integer", "minimum": 0 },
+          "fixed_cost_inflated": { "type": "integer", "minimum": 0 },
+          "variable_cost_inflated": { "type": "integer", "minimum": 0 },
+          "existing_debt": { "type": "integer", "minimum": 0 },
+          "new_installment": { "type": "integer", "minimum": 0 },
+          "one_off_outflow": { "type": "integer", "minimum": 0 },
+          "net_cashflow": { "type": "integer" },
+          "savings_rate": { "type": "number" },
+          "opening_reserve": { "type": "integer" },
+          "closing_reserve": { "type": "integer" },
+          "dti": { "type": "number", "minimum": 0 },
+          "emergency_fund_coverage_months": { "type": "number", "minimum": 0 }
+        }
+      }
+    },
+    "what_if_scenarios": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "label",
+          "risk_level",
+          "peak_dti",
+          "min_net_cashflow",
+          "lowest_reserve",
+          "lowest_reserve_month",
+          "lowest_runway_months"
+        ],
+        "properties": {
+          "id": { "type": "string" },
+          "label": { "type": "string" },
+          "risk_level": {
+            "type": "string",
+            "enum": ["AN_TOAN", "CAN_LUU_Y", "CAN_DIEU_CHINH"]
+          },
+          "peak_dti": { "type": "number", "minimum": 0 },
+          "min_net_cashflow": { "type": "integer" },
+          "lowest_reserve": { "type": "integer" },
+          "lowest_reserve_month": { "$ref": "#/$defs/TimelineMonth" },
+          "lowest_runway_months": { "type": "number", "minimum": 0 }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "TimelineMonth": {
+      "type": "string",
+      "pattern": "^T\\+([1-9]|1[0-2])$"
+    },
+    "HealthStatus": {
+      "type": "string",
+      "enum": ["SAFE", "WATCH", "HIGH_RISK"]
+    },
+    "AllocationBucket": {
+      "type": "object",
+      "required": ["needs_pct", "wants_pct", "savings_and_debt_pct"],
+      "properties": {
+        "needs_pct": { "type": "number", "minimum": 0 },
+        "wants_pct": { "type": "number", "minimum": 0 },
+        "savings_and_debt_pct": { "type": "number", "minimum": 0 }
+      }
+    },
+    "FlagCode": {
+      "type": "string",
+      "enum": [
+        "DTI_WATCH_30_40_PCT",
+        "DTI_HIGH_RISK_OVER_40_PCT",
+        "NEGATIVE_MONTHLY_CASHFLOW",
+        "SAVINGS_RATE_BELOW_TARGET",
+        "SAVINGS_RATE_ZERO_OR_NEGATIVE",
+        "RESERVE_BELOW_3_MONTHS_RUNWAY",
+        "RESERVE_BELOW_1_MONTH_RUNWAY",
+        "RESERVE_DEPLETED",
+        "ALLOC_NEEDS_OVER_50_PCT",
+        "ALLOC_NEEDS_CRITICAL_OVER_60_PCT",
+        "ALLOC_WANTS_BASELINE_OVER_30_PCT",
+        "ALLOC_WANTS_SPIKE_OVER_30_PCT",
+        "ALLOC_SAVINGS_DEBT_BELOW_20_PCT",
+        "HOUSING_OVER_39_PCT_GROSS",
+        "TRANSPORT_OVER_15_PCT_GROSS",
+        "HEALTHCARE_OVER_5_PCT_GROSS",
+        "FOOD_OVER_15_PCT_GROSS",
+        "FOOD_OVER_12_PCT_EXPENSE",
+        "CHILDCARE_OVER_10_PCT_GROSS",
+        "PLANNED_SAVINGS_BELOW_15_PCT_GROSS"
+      ]
+    }
+  }
+}
