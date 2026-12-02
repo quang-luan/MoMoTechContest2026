@@ -17,7 +17,7 @@ class VLLMClient:
         self,
         base_url: str | None = None,
         api_key: str | None = None,
-        timeout_seconds: float = 300.0,
+        timeout_seconds: float = 900.0,
     ) -> None:
         raw_url = (base_url or os.getenv("VLLM_BASE_URL", "http://127.0.0.1:8000/v1")).rstrip("/")
         self.base_url = raw_url if raw_url.endswith("/v1") else f"{raw_url}/v1"
